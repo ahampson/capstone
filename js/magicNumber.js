@@ -9,7 +9,8 @@ var magicMin = parseInt(localStorage.getItem("magic-min")) || null;
 var magicMax = parseInt(localStorage.getItem("magic-max")) || null;
 
 // Get the modal
-var modal = document.getElementById("outputModal");
+var modalOutput = document.getElementById("outputModal");
+var modalGameOver = document.getElementById("newgameModal");
 
 function isPrime(num) {
   // Numbers less than or equal to 1 are not prime
@@ -40,9 +41,9 @@ function updateStats() {
 function updateOutput(msg){
     //document.getElementById("magic-output").innerText = msg;
     // Get the modal
-    var modal = document.getElementById("outputModal");
+    var modalOutput = document.getElementById("outputModal");
     document.getElementById("magic-output").innerText = msg;
-    modal.style.display = "block";
+    modalOutput.style.display = "block";
     console.log('[?]');
 }
 
@@ -106,8 +107,8 @@ function checkGuess() {
     document.getElementById('guess-counter').innerText = attempts;
 
     if (guess === magicNumber) {
-        var modal = document.getElementById("newgameModal");
-        modal.style.display = "block";
+        var modalGameOver = document.getElementById("newgameModal");
+        modalGameOver.style.display = "block";
 
         gameCount++;
         localStorage.setItem("magic-gamecount", gameCount);
@@ -188,11 +189,10 @@ if(!(heroName )){
     });
 
     document.getElementById("newgame-yes").addEventListener("click", function () {
-        // Reset game
+        modalGameOver.style.display = "none";
+
         magicNumber = Math.floor(Math.random() * 100) + 1;
         attempts = 0;
-        inputNumber.value = "";
-        document.getElementById("newgameModal").style.display = 'none'
     });
 
     document.getElementById("newgame-no").addEventListener("click", function () {
@@ -202,16 +202,16 @@ if(!(heroName )){
     // When the user clicks on <span> (x), close the modal
     var span = document.getElementsByClassName("close")[0];
     span.onclick = function() {
-        modal.style.display = "none";
+        modalOutput.style.display = "none";
     }
 
     // When the user clicks anywhere outside of the modal, close it
     window.onclick = function(event) {
-        if (event.target == modal) {
-            modal.style.display = "none";
+        if (event.target == modalOutput) {
+            modalOutput.style.display = "none";
         }
     }
     window.onkeydown = function(event) {
-        modal.style.display = "none";
+        modalOutput.style.display = "none";
     }
 }

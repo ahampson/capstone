@@ -50,7 +50,7 @@
                     <input class="magicnumber-input" type="number" id="input-number" name="input-number" required min="1" step="1" max="100">
                 </div>
                 <section id="section-input-buttons">
-                    <h3>Controls</h3>
+                    <h4>Controls</h4>
                     <div class="btn-panel">
                         <button class="btn up" id="button-up">UP</button>
                         <button class="btn hint" id="button-ability">ABILITY</button>
@@ -59,7 +59,7 @@
                     <button class="btn submit" id="button-submit">Submit</button>
                 </section>
                 <section id="section-info">
-                    <h3>Game Info</h3>
+                    <h4>Game Info</h4>
                     <table>
                         <tbody>
                             <tr>
@@ -69,10 +69,10 @@
                                 <th>Max</th>
                             </tr>
                             <tr>
-                                <td id="game-counter">1</td>
-                                <td id="guess-counter">0</td>
-                                <td id="guess-min">1</td>
-                                <td id="guess-max">100</td>
+                                <td id="game-counter" class="numbers">1</td>
+                                <td id="guess-counter" class="numbers">0</td>
+                                <td id="guess-min" class="numbers">1</td>
+                                <td id="guess-max" class="numbers">100</td>
                             </tr>
                         </tbody>
                     </table>
@@ -80,16 +80,16 @@
             </section> 
             <section id="section-magic-numbers">
                 <h3>Statistics</h3>
-                <p><strong>Games Played:</strong> <span id="magic-gamecount"></span></p>
-                <p><strong>Fastest Game:</strong> <span id="magic-min">?</span></p>
-                <p><strong>Longest Game:</strong> <span id="magic-max">?</span></p>
+                <p class="flex numbers"><strong>Games Played:</strong> <span id="magic-gamecount"></span></p>
+                <p class="flex numbers"><strong>Fastest Game:</strong> <span id="magic-min">?</span></p>
+                <p class="flex numbers"><strong>Longest Game:</strong> <span id="magic-max">?</span></p>
             </section>
         </main>
         <!-- The Modal -->
         <section id="outputModal" class="modal">
             <!-- Modal content -->
             <div class="modal-content">
-                <h2>Game Over</h2>
+                <h2>Results</h2>
                 <span class="close">&times;</span>
                 <p id="magic-output">Some text in the Modal..</p>
             </div>
@@ -99,9 +99,9 @@
             <div class="modal-content">
                 <h2>Congratulations!</h2>
                 <p>You have found the magic number!</p>
-                <p>Would you like to play again?</p>
-                <button class="btn" tabindex="1" id="newgame-yes">Yes</button>
-                <button class="btn" tabindex="1" id="newgame-no">No</button>
+                <p>Your hero profile has been updated with this result</p>
+                <button class="btn" tabindex="1" id="newgame-yes">Play Again</button>
+                <button class="btn" tabindex="1" id="newgame-no">View Profile</button>
             </div>
         </section>
         <!-- Footer -->
