@@ -65,6 +65,11 @@ function updateOutput(msg){
     modal.style.display = "block";
 }
 
+function updateCounters(correctNumber,correctPlace){
+    document.getElementById('guess-numbers').innerText = correctNumber;
+    document.getElementById('guess-placement').innerText = correctPlace;
+}
+
 function applyAbilityHint() {
     var inputNumber = document.getElementById("input-number");
     var currentValue = parseInt(inputNumber.value) || 50;
@@ -117,15 +122,17 @@ function checkGuess() {
     document.getElementById('guess-counter').innerText = attempts;
     var correctNumber = 0;
     var correctPlace = 0;
+    var  vaultTest = vaultCombo;
 
     var index = 0;
     var guessCode = [document.getElementById('input-number1').value,document.getElementById('input-number2').value,document.getElementById('input-number3').value];
     guessCode.forEach((value)=>{
         value = parseInt(value)
-        if(vaultCombo.includes(value)){
+        if(vaultTest.includes(value)){
             correctNumber += 1
             if(vaultCombo[index] === value){
                 correctPlace += 1
+                vaultTest = vaultTest.filter(item => item !== value);
             }
         }
         index ++;
@@ -136,12 +143,15 @@ function checkGuess() {
             document.getElementById("newgameModal").style.display = "block";
         }else if(correctPlace > 0){
             updateOutput("This combination is getting close to breaking the lock..\nCorrect Numbers:"+correctNumber+"\nCorrect Placment:"+correctPlace+"\n"+vaultCombo);
+            updateCounters(correctNumber,correctPlace);
         }else{
             updateOutput("Something is sticking in this lock combination.\nCorrect Numbers:"+correctNumber+"\n"+vaultCombo);
+            updateCounters(correctNumber,correctPlace);
         }
     }else{
         //updateOutput("Submiting Vault Code ("+guessCode+") \nAttempt #" + attempts);
         updateOutput("Everything is wrong about this combination!\n"+ guessCode +"\n"+vaultCombo);
+        updateCounters(correctNumber,correctPlace);
     }
     //updateStats();
 }
