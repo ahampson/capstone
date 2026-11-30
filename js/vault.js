@@ -6,9 +6,30 @@ var attempts = 1;
 var gameCount = parseInt(localStorage.getItem("vault-gamecount")) || 0;
 var magicMin = parseInt(localStorage.getItem("vault-min")) || null;
 var magicMax = parseInt(localStorage.getItem("vault-max")) || null;
+var vaultCombo = [0,0,0]
 
 // Get the modal
 var modal = document.getElementById("outputModal");
+
+function numberGenerator(){
+    return Math.floor(Math.random() * 10);
+}
+
+function isOdd(number){
+    if(number % 2 == 0){
+        return false;
+    }else{
+        return true;
+    }
+}
+
+function isEven(number){
+    if(number % 2 != 0){
+        return false;
+    }else{
+        return true;
+    }
+}
 
 function isPrime(num) {
   // Numbers less than or equal to 1 are not prime
@@ -42,7 +63,6 @@ function updateOutput(msg){
     var modal = document.getElementById("outputModal");
     document.getElementById("vault-output").innerText = msg;
     modal.style.display = "block";
-    console.log('[?]');
 }
 
 function applyAbilityHint() {
@@ -93,105 +113,124 @@ function applyAbilityHint() {
 }
 
 function checkGuess() {
-    var inputNumber = document.getElementById("input-number");
-    var guess = parseInt(inputNumber.value);
-
-    if (isNaN(guess) || guess < 1 || guess > 100) {
-        updateOutput("Please enter a valid number between 1 and 100.");
-        return;
-    }
-
     attempts++;
     document.getElementById('guess-counter').innerText = attempts;
+    var correctNumber = 0;
+    var correctPlace = 0;
 
-    if (guess === magicNumber) {
-        var modal = document.getElementById("newgameModal");
-        modal.style.display = "block";
-
-        gameCount++;
-        localStorage.setItem("magic-gamecount", gameCount);
-
-        if (magicMin === null || attempts < magicMin) {
-            magicMin = attempts;
-            localStorage.setItem("magic-min", magicMin);
+    var index = 0;
+    var guessCode = [document.getElementById('input-number1').value,document.getElementById('input-number2').value,document.getElementById('input-number3').value];
+    guessCode.forEach((value)=>{
+        value = parseInt(value)
+        if(vaultCombo.includes(value)){
+            correctNumber += 1
+            if(vaultCombo[index] === value){
+                correctPlace += 1
+            }
         }
-
-        if (magicMax === null || attempts > magicMax) {
-            magicMax = attempts;
-            localStorage.setItem("magic-max", magicMax);
+        index ++;
+    });
+    if(correctNumber > 0 ){
+        if(correctPlace == 3){
+            updateStats();
+            document.getElementById("newgameModal").style.display = "block";
+        }else if(correctPlace > 0){
+            updateOutput("This combination is getting close to breaking the lock..\nCorrect Numbers:"+correctNumber+"\nCorrect Placment:"+correctPlace+"\n"+vaultCombo);
+        }else{
+            updateOutput("Something is sticking in this lock combination.\nCorrect Numbers:"+correctNumber+"\n"+vaultCombo);
         }
-
-        updateStats();
-
-    } else if (guess < magicNumber) {
-        document.getElementById('guess-min').innerText = guess;
-        updateOutput("Too low! Try a higher number.");
-    } else {
-        document.getElementById('guess-max').innerText = guess;
-        updateOutput("Too high! Try a lower number.");
+    }else{
+        //updateOutput("Submiting Vault Code ("+guessCode+") \nAttempt #" + attempts);
+        updateOutput("Everything is wrong about this combination!\n"+ guessCode +"\n"+vaultCombo);
     }
+    //updateStats();
 }
 
-function numberUP(){
-    var inputNumber = document.getElementById("input-number");
+function numberUP(element){
+    var inputNumber = document.getElementById(element);
     var currentValue = parseInt(inputNumber.value) || 0;
-    if (currentValue < 100) {
+    if (currentValue < 9) {
         inputNumber.value = currentValue + 1;
-    }else if(currentValue = 100) {
-        inputNumber.value = 1;
+    }else if(currentValue = 10) {
+        inputNumber.value = 0;
     }
 }
 
-function numberDOWN(){
-    var inputNumber = document.getElementById("input-number");
-        var currentValue = parseInt(inputNumber.value) || 101;
-        if (currentValue > 1) {
-            inputNumber.value = currentValue - 1;
-        }else if(currentValue = 1) {
-            inputNumber.value = 100;
-        }
+function numberDOWN(element){
+    var inputNumber = document.getElementById(element);
+    var currentValue = parseInt(inputNumber.value) || 10;
+    if (currentValue > 0) {
+        inputNumber.value = currentValue - 1;
+    }else if(currentValue = 0) {
+        inputNumber.value = 10;
+    }
 }
 
+function loadGame(){
+    vaultCombo = [numberGenerator(),numberGenerator(),numberGenerator()]
+    attempts = 0;
+    this.document.querySelectorAll('input').forEach((element)=>{
+        element.value = 0
+    });
+    
+    // ---------- HINT 1 ---------- //
+    if(isOdd(vaultCombo[0])){
+        this.document.getElementById('hint-1').innerText = "ODD";
+    }else{
+        this.document.getElementById('hint-1').innerText = "EVEN";
+    }
+    if(isOdd(vaultCombo[1])){
+        this.document.getElementById('hint-1').innerText += " / ODD";
+    }else{
+        this.document.getElementById('hint-1').innerText += " / EVEN";
+    }
+    if(isOdd(vaultCombo[2])){
+        this.document.getElementById('hint-1').innerText += " / ODD";
+    }else{
+        this.document.getElementById('hint-1').innerText += " / EVEN";
+    }
+
+    // ---------- HINT 2 ---------- //
+    this.document.getElementById('hint-2').innerText = vaultCombo[0] + vaultCombo[1];
+    
+    // ---------- HINT 3 ---------- //
+    this.document.getElementById('hint-3').innerText = vaultCombo[0] + vaultCombo[2];
+
+    // ---------- HINT 4 ---------- //
+    this.document.getElementById('hint-4').innerText = vaultCombo[0] + vaultCombo[1] + vaultCombo[2];
+
+    return vaultCombo;
+}
 
 if(!(heroName )){
     alert("Hero Profile is missing");
     window.location = "index.html"
 }else{
-    var magicNumber = Math.floor(Math.random() * 100) + 1;
-    var attempts = 0;
+    
+    document.getElementById('vault-gamecount').innerText = gameCount || 0;
+    document.getElementById('vault-min').innerText = magicMin;
+    document.getElementById('vault-max').innerText = magicMax;
 
-    document.getElementById('magic-gamecount').innerText = gameCount || 0;
-    document.getElementById('magic-min').innerText = magicMin;
-    document.getElementById('magic-max').innerText = magicMax;
-
-    document.getElementById("button-up").addEventListener("click", function () {
-        numberUP()
-    });
-
-    document.getElementById("button-down").addEventListener("click", function () {
-        numberDOWN()
-    });
-
-    document.getElementById("button-ability").addEventListener("click", function () {
-        applyAbilityHint();
-    });
-
-    document.getElementById("button-submit").addEventListener("click", function () {
+    document.getElementById('button-submit').addEventListener('click',function(e){
         checkGuess();
+    })
+
+    document.querySelectorAll('input').value = 0;
+
+    document.querySelectorAll('#button-up').forEach((btn)=>{
+        btn.addEventListener('click',function(e){
+            numberUP("input-number"+btn.value);
+        });
     });
-    document.getElementById("button-submit").addEventListener("keydown", function (event) {
-        if (event.key === "enter") {
-            document.getElementById('input-number').focus();
-            checkGuess();
-        }
+    document.querySelectorAll('#button-down').forEach((btn)=>{
+        btn.addEventListener('click',function(e){
+            numberDOWN("input-number"+btn.value);
+        })
     });
 
     document.getElementById("newgame-yes").addEventListener("click", function () {
-        // Reset game
-        magicNumber = Math.floor(Math.random() * 100) + 1;
-        attempts = 0;
-        inputNumber.value = "";
-        document.getElementById("newgameModal").style.display = 'none'
+        document.getElementById("newgameModal").style.display = "none";
+        vaultCombo = loadGame();
     });
 
     document.getElementById("newgame-no").addEventListener("click", function () {
@@ -212,5 +251,9 @@ if(!(heroName )){
     }
     window.onkeydown = function(event) {
         modal.style.display = "none";
+    }
+
+    window.onload = function(event) {
+        vaultCombo = loadGame();
     }
 }

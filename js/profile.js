@@ -4,6 +4,9 @@ var personality = localStorage.getItem("personality");
 var magicgameCount = localStorage.getItem("magic-gamecount");
 var magic_min = localStorage.getItem("magic-min");
 var magic_max = localStorage.getItem("magic-max");
+var vaultgameCount = localStorage.getItem("vault-gamecount");
+var vault_min = localStorage.getItem("vault-min");
+var vault_max = localStorage.getItem("vault-max");
 
 var profiles = {
     "Fire": {
@@ -51,6 +54,10 @@ if(!(heroName )){
     document.getElementById("magic-gamecount").innerText = magicgameCount;
     document.getElementById("magic-min").innerText = magic_min;
     document.getElementById("magic-max").innerText = magic_max;
+
+    document.getElementById("vault-gamecount").innerText = vaultgameCount;
+    document.getElementById("vault-min").innerText = vault_min;
+    document.getElementById("vault-max").innerText = vault_max;
 
     document.getElementById("button-magic").addEventListener("click", function(){
         window.location.href = "magic.html";

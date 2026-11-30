@@ -32,7 +32,7 @@
             <h1>The Fall of the Verdant King</h1>
             <nav>
                 <a href="/">Create New</a>
-                <a href="/profile.html">Hero Profile</a>
+                <a href="/profile.html">Profile</a>
                 <a href="/magic.html">Magic Numbers</a>
                 <a href="/vault.html" class="active">Bank Vault</a>
             </nav>
@@ -44,10 +44,10 @@
                 <p>Can you solve the Lock Combination?</p>
                 <artilce id="hint">
                     <h3>Hints</h3>
-                    <p>The first number is: <span id="hint-1">ODD|EVEN</span>[</p>
-                    <p>The second number is double the first number</p>
-                    <p>The third number plus the first number is:<span id="hint-2">A+(B/2)</span></p>
-                    <p>The Sum of all number is <span id="hint-3"></span>[TOTAL]</p>
+                    <p>The first number is: <strong id="hint-1">ODD|EVEN</strong></p>
+                    <p>The second number plus the first number is:<strong id="hint-2">A+B</strong></p>
+                    <p>The third number plus the first number is:<strong id="hint-3">A+C</strong></p>
+                    <p>The Sum of all number is <strong id="hint-4"></strong></p>
                     <button class="btn hint" id="button-ability">ABILITY</button>
                 </artilce>
             </section>
@@ -56,25 +56,25 @@
                 <div>
                     <label for="input-numbe1r" class="form-label">Number 1</label>
                     <div class="btn-panel">
-                        <button class="btn up" id="button-up">UP</button>
-                        <input class="vaultnumber-input" type="number" id="input-number1" name="input-number1" required min="1" step="1" max="100">
-                        <button class="btn down" id="button-down">DOWN</button>
+                        <button value="1" class="btn down numbers" id="button-down"> - </button>
+                        <input class="vaultnumber-input" type="number" id="input-number1" value="0" name="input-number1" required min="1" step="1" max="1">
+                        <button value="1" class="btn up numbers" id="button-up"> + </button>
                     </div>
                 </div>
                 <div>
                     <label for="input-number2" class="form-label">Number 2</label>
                     <div class="btn-panel">
-                        <button class="btn up" id="button-up">UP</button>
-                        <input class="vaultnumber-input" type="number" id="input-number2" name="input-number2" required min="1" step="1" max="100">
-                        <button class="btn down" id="button-down">DOWN</button>
+                        <button value="2" class="btn down numbers" id="button-down"> - </button>
+                        <input class="vaultnumber-input" type="number" id="input-number2" value="0" name="input-number2" required min="1" step="1" max="1">
+                        <button value="2" class="btn up numbers" id="button-up"> + </button>
                     </div>
                 </div>
                 <div>
                     <label for="input-number3" class="form-label">Number 3</label>
                     <div class="btn-panel">
-                        <button class="btn up" id="button-up">UP</button>
-                        <input class="vaultnumber-input" type="number" id="input-number3" name="input-number3" required min="1" step="1" max="100">
-                        <button class="btn down" id="button-down">DOWN</button>
+                        <button value="3" class="btn down numbers" id="button-down"> - </button>
+                        <input class="vaultnumber-input" type="number" id="input-number3" value="0" name="input-number3" required min="1" step="1" max="1">
+                        <button value="3" class="btn up numbers" id="button-up"> + </button>
                     </div>
                 </div>
                 <button class="btn submit" id="button-submit">Submit</button>
@@ -111,7 +111,7 @@
             <div class="modal-content">
                 <h2>Game Over</h2>
                 <span class="close">&times;</span>
-                <p id="magic-output">Some text in the Modal..</p>
+                <p id="vault-output">Some text in the Modal..</p>
             </div>
         </section>
         <section id="newgameModal" class="modal">
