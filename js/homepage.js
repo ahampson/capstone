@@ -26,6 +26,9 @@ document.getElementById("btn-create").addEventListener("click",function(e){
         localStorage.setItem("magic-gamecount",0);
         localStorage.setItem("magic-min",0);
         localStorage.setItem("magic-max",0);
+        localStorage.setItem("vault-gamecount",0);
+        localStorage.setItem("vault-min",0);
+        localStorage.setItem("vault-max",0);
 
         Math.round(Math.random()*10)
         personality = ["Agressive", "Supportive", "Timid", "Reluctant", "Passive","Agressive", "Supportive", "Timid", "Reluctant", "Passive"]
