@@ -41,15 +41,24 @@
         <main id="main">
             <section id="seciton-about">
                 <h2>Bank Vault</h2>
-                <p>Can you solve the Lock Combination?</p>
-                <artilce id="hint">
-                    <h3>Hints</h3>
-                    <p>The first number is: <strong id="hint-1">ODD|EVEN</strong></p>
-                    <p>The second number plus the first number is:<strong id="hint-2">A+B</strong></p>
-                    <p>The third number plus the first number is:<strong id="hint-3">A+C</strong></p>
-                    <p>The Sum of all number is <strong id="hint-4"></strong></p>
-                    <button class="btn hint" id="button-ability">ABILITY</button>
-                </artilce>
+                <div class="vault-info">
+                    <section id="section-intro">
+                        <h3>How to play</h3>
+                        <p>The Bank Vault is a game of logic and deduction. You will be given hints to help you figure out the correct combination to unlock the vault.</p>
+                        <p>Can you solve the Lock Combination?</p>
+                    </section>
+                    <section id="hint" class="grid col-2">
+                        <h3 class="span-2 text-centre">Hints</h3>
+                        <p>The odd or even number pattern:</p>
+                        <strong id="hint-1" class="text-centre">ODD|EVEN</strong>
+                        <p>Number two plus number one is:</p>
+                        <strong id="hint-2" class="text-centre">A+B</strong>
+                        <p>Number three plus number one is:</p>
+                        <strong id="hint-3" class="text-centre">A+C</strong>
+                        <p>The Sum of all number is:</p>
+                        <strong id="hint-4" class="text-centre"></strong>
+                    </section>
+                </div>
             </section>
             <section id="section-output">
                 <h3>Vault Combo</h3>
@@ -77,6 +86,14 @@
                         <button value="3" class="btn up numbers" id="button-up"> + </button>
                     </div>
                 </div>
+                <div>
+                    <label for="input-number4" class="form-label">Number 4</label>
+                    <div class="btn-panel">
+                        <button value="4" class="btn down numbers" id="button-down"> - </button>
+                        <input class="vaultnumber-input" type="number" id="input-number4" value="0" name="input-number4" required min="1" step="1" max="1">
+                        <button value="4" class="btn up numbers" id="button-up"> + </button>
+                    </div>
+                </div>
                 <button class="btn submit" id="button-submit">Submit</button>
                 <section id="section-info">
                     <h3>Game Info</h3>
@@ -96,9 +113,10 @@
                             </tr>
                         </tbody>
                     </table>
+                    <button class="btn hint full-width" id="button-ability">ABILITY</button>
                 </section>
             </section> 
-            <section id="section-vault-numbers">
+            <section id="section-vault-numbers" class="hero-profile">
                 <h3>Statistics</h3>
                 <p><strong>Games Played:</strong> <span id="vault-gamecount"></span></p>
                 <p><strong>Fastest Game:</strong> <span id="vault-min">?</span></p>

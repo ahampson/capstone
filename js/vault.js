@@ -6,7 +6,7 @@ var attempts = 1;
 var gameCount = parseInt(localStorage.getItem("vault-gamecount")) || 0;
 var magicMin = parseInt(localStorage.getItem("vault-min")) || null;
 var magicMax = parseInt(localStorage.getItem("vault-max")) || null;
-var vaultCombo = [0,0,0]
+var vaultCombo = [0,0,0,0];
 
 // Get the modal
 var modal = document.getElementById("outputModal");
@@ -70,51 +70,129 @@ function updateCounters(correctNumber,correctPlace){
     document.getElementById('guess-placement').innerText = correctPlace;
 }
 
-function applyAbilityHint() {
-    var inputNumber = document.getElementById("input-number");
-    var currentValue = parseInt(inputNumber.value) || 50;
-
-    if(ability_count < 1){
-        alert("Your tried to activate your ability but nothing happens...");
-        document.getElementById('button-ability').disabled = true;
-    }else if (ability === "Fire") {
-        // Fire: reveal if within 10
-        if (Math.abs(currentValue - magicNumber) <= 10) {
-            alert("Your fire sense tingles! You're getting warm... very close!");
-        } else {
-            alert("Your flames feel cold. You're far from the magic number.");
+function applyAbilityHint(ability) {
+    var hintarea = document.getElementById("hint");
+    var HTML = "";
+    if(ability_count === 5){
+        switch(ability){
+            case "Fire":
+                HTML = "<p>The flames are dancing around the forth number</p>"
+                HTML += "<img class='ability' alt='Fire Emblem' src='/img/Fire.png'>"
+                break;
+            case "Water":
+                HTML = "<p>The waves are crashing around the forth number</p>"
+                HTML += "<img class='ability' alt='Water Emblem' src='/img/Water.png'>"
+                break;
+            case "Lightning":
+                HTML = "<p>The lightning is striking around the forth number</p>"
+                HTML += "<img class='ability' alt='Lightning Emblem' src='/img/Lightning.png'>"
+                break;
+            case "Nature":
+                HTML = "<p>The nature is rustling around the forth number</p>"
+                HTML += "<img class='ability' alt='Nature Emblem' src='/img/Nature.png'>"
+                break;
+            default:
+                HTML = "<p>The clues are revealing the forth number</p>"
+                HTML += "<img class='ability' alt='Default Emblem' src='/img/Default.png'>"
         }
-    } else if (ability === "Water") {
-        // Water: reveal if higher or lower
-        if (magicNumber % 2 === 0) {
-            msg = "The current flows evenly ";
-        } else {
-            msg = "The current has an odd flow to it ";
+    }else if(ability_count === 4){
+        PRIME = isPrime(vaultCombo[3]) ? "Yes" : "No";
+        switch(ability){
+            case "Fire":
+                HTML = "<p>do the flames reveal if the fourth number is a prime number?</p><strong class='text-centre'>" + PRIME + "</strong>";
+                break;
+            case "Water":
+                HTML = "<p>do the waves reveal if the fourth number is a prime number?</p><strong class='text-centre'>" + PRIME + "</strong>";
+                break;
+            case "Lightning":
+                HTML = "<p>does the lightning reveal if the fourth number is a prime number?</p><strong class='text-centre'>" + PRIME + "</strong>";
+                break;
+            case "Nature":
+                HTML = "<p>does the nature reveal if the fourth number is a prime number?</p><strong class='text-centre'>" + PRIME + "</strong>";
+                break;
+            default:
+                HTML = "<p>The forth number is a complete mystery...</p>"
+                HTML += "<img class='ability' alt='Default Emblem' src='/img/Default.png'>"
         }
-        if(magicNumber % 3 === 0){
-            msg += "and can be divided into three rivers." 
-        }else if(isPrime(magicNumber)){
-            msg += "and is in its prime!" 
-        }
-        alert(msg)
-    } else if (ability === "Lightning") {
-        // Lightning: reveal a random number close to the magic number
-        var hint = magicNumber + Math.floor(Math.random() * 11) - 5;
-        hint = Math.max(1, Math.min(100, hint));
-        alert("A lightning flash reveals a glimpse: the number is near " + hint + "!");
-    } else if (ability === "Nature") {
-        // Nature: reveal which quarter the number is in
-        if (magicNumber <= 25) {
-            alert("The roots grow shallow... the number is between 1 and 25.");
-        } else if (magicNumber <= 50) {
-            alert("The saplings reach mid-height... the number is between 26 and 50.");
-        } else if (magicNumber <= 75) {
-            alert("The trees grow tall... the number is between 51 and 75.");
-        } else {
-            alert("The canopy touches the sky... the number is between 76 and 100.");
+    }else if(ability_count === 3){
+        isLargest= isLargest(vaultCombo[3],vaultCombo) ? "Yes" : "No";
+        switch(ability){
+            case "Fire":
+                HTML = "<p>do the flames reveal if the fourth number is the largest?</p><strong class='text-centre'>" + isLargest + "</strong>";
+                break;
+            case "Water":
+                HTML = "<p>do the waves reveal if the fourth number is the largest?</p><strong class='text-centre'>" + isLargest + "</strong>";
+                break;
+            case "Lightning":
+                HTML = "<p>does the lightning reveal if the fourth number is the largest?</p><strong class='text-centre'>" + isLargest + "</strong>";
+                break;
+            case "Nature":
+                HTML = "<p>does the nature reveal if the fourth number is the largest?</p><strong class='text-centre'>" + isLargest + "</strong>";
+                break;
+            default:
+                HTML = "<p>The forth number is a complete mystery...</p>"
+                HTML += "<img class='ability' alt='Default Emblem' src='/img/Default.png'>"
         }
     }
-    ability_count -= 1
+    else if(ability_count === 2){
+        isSmallest= isSmallest(vaultCombo[3],vaultCombo) ? "Yes" : "No";
+        switch(ability){
+            case "Fire":
+                HTML = "<p>do the flames reveal if the fourth number is the smallest?</p><strong class='text-centre'>" + isSmallest + "</strong>";
+                break;
+            case "Water":
+                HTML = "<p>do the waves reveal if the fourth number is the smallest?</p><strong class='text-centre'>" + isSmallest + "</strong>";
+                break;
+            case "Lightning":
+                HTML = "<p>does the lightning reveal if the fourth number is the smallest?</p><strong class='text-centre'>" + isSmallest + "</strong>";
+                break;
+            case "Nature":
+                HTML = "<p>does the nature reveal if the fourth number is the smallest?</p><strong class='text-centre'>" + isSmallest + "</strong>";
+                break;
+            default:
+                HTML = "<p>The forth number is a complete mystery...</p>"
+                HTML += "<img class='ability' alt='Default Emblem' src='/img/Default.png'>"
+        }
+    }else if(ability_count === 1){
+        switch(ability){
+            case "Fire":
+                HTML = "<p>The flames reveal the fourth number as:</p><strong class='text-centre'>" + vaultCombo[3] + "</strong>";
+                break;
+            case "Water":
+                HTML = "<p>The waves reveal the fourth number as:</p><strong class='text-centre'>" + vaultCombo[3] + "</strong>";
+                break;
+            case "Lightning":
+                HTML = "<p>The lightning reveal the fourth number as:</p><strong class='text-centre'>" + vaultCombo[3] + "</strong>";
+                break;
+            case "Nature":
+                HTML = "<p>The nature reveal the fourth number as:</p><strong class='text-centre'>" + vaultCombo[3] + "</strong>";
+                break;
+            default:
+                HTML = "<p>The forth number is a complete mystery...</p>"
+                HTML += "<img class='ability' alt='Default Emblem' src='/img/Default.png'>"
+        }
+    }else{
+        HTML = "<p>You tried to activate the ability</p><strong class='text-centre'>Nothing happened...</strong>"
+    }
+    hintarea.innerHTML += HTML;
+}
+
+function isLargest(num,array){
+    for (let i = 0; i < array.length; i++) {
+        if (num < array[i]) {
+            return false;
+        }
+    }
+    return true;      
+}
+
+function isSmallest(num,array){
+    for (let i = 0; i < array.length; i++) {
+        if (num > array[i]) {
+            return false;
+        }
+    }
+    return true;      
 }
 
 function checkGuess() {
@@ -125,7 +203,7 @@ function checkGuess() {
     var  vaultTest = vaultCombo;
 
     var index = 0;
-    var guessCode = [document.getElementById('input-number1').value,document.getElementById('input-number2').value,document.getElementById('input-number3').value];
+    var guessCode = [document.getElementById('input-number1').value,document.getElementById('input-number2').value,document.getElementById('input-number3').value,document.getElementById('input-number4').value];
     guessCode.forEach((value)=>{
         value = parseInt(value)
         if(vaultTest.includes(value)){
@@ -177,7 +255,7 @@ function numberDOWN(element){
 }
 
 function loadGame(){
-    vaultCombo = [numberGenerator(),numberGenerator(),numberGenerator()]
+    vaultCombo = [numberGenerator(),numberGenerator(),numberGenerator(),numberGenerator()]
     attempts = 0;
     this.document.querySelectorAll('input').forEach((element)=>{
         element.value = 0
@@ -195,6 +273,11 @@ function loadGame(){
         this.document.getElementById('hint-1').innerText += " / EVEN";
     }
     if(isOdd(vaultCombo[2])){
+        this.document.getElementById('hint-1').innerText += " / ODD";
+    }else{
+        this.document.getElementById('hint-1').innerText += " / EVEN";
+    }
+    if(isOdd(vaultCombo[3])){
         this.document.getElementById('hint-1').innerText += " / ODD";
     }else{
         this.document.getElementById('hint-1').innerText += " / EVEN";
@@ -245,6 +328,16 @@ if(!(heroName )){
 
     document.getElementById("newgame-no").addEventListener("click", function () {
         window.location.href = 'profile.html'
+    });
+
+    document.getElementById("button-ability").addEventListener("click", function () {
+        if(parseInt(ability_count) >= 0){
+            applyAbilityHint(localStorage.getItem("ability"));
+            ability_count--;
+        }else{
+            alert("You have no more ability uses left"+ability_count);
+        }
+        
     });
 
     // When the user clicks on <span> (x), close the modal

@@ -44,39 +44,41 @@
                 <p>Yet a prophecy speaks of one final hero.</p>
                 <p>That hero is you.</p>
             </section>
-            <section id="section-name" class="full-width">
-                <h2>Create New Hero</h2>
-                <div class="form-input">
-                    <label for="name" class="form-label">Name:</label>
-                    <input class="text" type="text" id="name" name="name" required minlength="4" maxlength="48" size="10">
-                </div>
-            </section>
-            <section id="section-job" class="grid">
-                <h3>Hero Ability</h3>
-                <form name="form-ability" action="/profile.html" method="get" class="flex">
-                    <div id="ability-fire" class="text-centre grid" tabindex="0">
-                        <img class="ability" alt="Fire Emblem" src="/img/Fire.png">
-                        <input type="radio" id="fire" name="ability" value="Fire">
-                        <label for="fire">Fire</label>
+            <div>
+                <section id="section-name">
+                    <h2>Create New Hero</h2>
+                    <div class="form-input">
+                        <label for="name" class="form-label">Name:</label>
+                        <input class="text" type="text" id="name" name="name" required minlength="4" maxlength="48" size="10">
                     </div>
-                    <div id="ability-water" class="text-centre grid" tabindex="0">
-                        <img class="ability" alt="Water Emblem" src="/img/Water.png">
-                        <input type="radio" id="water" name="ability" value="Water" tabindex="1">
-                        <label for="water">Water</label>
-                    </div>
-                    <div id="ability-lightning" class="text-centre grid" tabindex="0">
-                        <img class="ability" alt="Lightning Emblem" src="/img/Lightning.png">
-                        <input type="radio" id="lightning" name="ability" value="Lightning" tabindex="1">
-                        <label for="lightning">Lightning</label>
-                    </div>
-                    <div id="ability-nature" class="text-centre grid" tabindex="0">
-                        <img class="ability" alt="Nature Emblem" src="/img/Nature.png">
-                        <input type="radio" id="nature" name="ability" value="Nature" tabindex="1">
-                        <label for="nature">Nature</label>
-                    </div>                    
-                </form>
-                <button type="submit" class="btn" style="width: 100%; margin-top: 5vh;" id="btn-create">Create Hero</button>
-            </section>
+                </section>
+                <section id="section-job" class="grid">
+                    <h3>Hero Ability</h3>
+                    <form name="form-ability" action="/profile.html" method="get" class="ability-select">
+                        <div id="ability-fire" class="text-centre grid" tabindex="0">
+                            <img class="ability" alt="Fire Emblem" src="/img/Fire.png">
+                            <input type="radio" id="fire" name="ability" value="Fire">
+                            <label for="fire">Fire</label>
+                        </div>
+                        <div id="ability-water" class="text-centre grid" tabindex="0">
+                            <img class="ability" alt="Water Emblem" src="/img/Water.png">
+                            <input type="radio" id="water" name="ability" value="Water" tabindex="1">
+                            <label for="water">Water</label>
+                        </div>
+                        <div id="ability-lightning" class="text-centre grid" tabindex="0">
+                            <img class="ability" alt="Lightning Emblem" src="/img/Lightning.png">
+                            <input type="radio" id="lightning" name="ability" value="Lightning" tabindex="1">
+                            <label for="lightning">Lightning</label>
+                        </div>
+                        <div id="ability-nature" class="text-centre grid" tabindex="0">
+                            <img class="ability" alt="Nature Emblem" src="/img/Nature.png">
+                            <input type="radio" id="nature" name="ability" value="Nature" tabindex="1">
+                            <label for="nature">Nature</label>
+                        </div>                    
+                    </form>
+                    <button type="submit" class="btn" style="width: 100%; margin-top: 5vh;" id="btn-create">Create Hero</button>
+                </section>
+            </div>
         </main>
 
         <!-- Footer -->
