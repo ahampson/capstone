@@ -5,8 +5,8 @@ var gameCount = localStorage.getItem("magic-gamecount");
 var ability_count = 5;
 var attempts = 1;
 var gameCount = parseInt(localStorage.getItem("magic-gamecount")) || 0;
-var magicMin = parseInt(localStorage.getItem("magic-min")) || null;
-var magicMax = parseInt(localStorage.getItem("magic-max")) || null;
+var magicMin = parseInt(localStorage.getItem("magic-min")) || "?";
+var magicMax = parseInt(localStorage.getItem("magic-max")) || "?";
 
 // Get the modal
 var modalOutput = document.getElementById("outputModal");
@@ -34,8 +34,10 @@ function isPrime(num) {
 function updateStats() {
     document.getElementById("game-counter").innerText = gameCount + 1;
     document.getElementById("magic-gamecount").innerText = gameCount;
-    document.getElementById("magic-min").innerText = magicMin !== null ? magicMin : "-";
-    document.getElementById("magic-max").innerText = magicMax !== null ? magicMax : "-";
+    var magicMin = parseInt(localStorage.getItem("magic-min")) || 0;
+    var magicMax = parseInt(localStorage.getItem("magic-max")) || 0;
+    document.getElementById("magic-min").innerText = magicMin;
+    document.getElementById("magic-max").innerText = magicMax;
 }
 
 function updateOutput(msg){
@@ -113,12 +115,12 @@ function checkGuess() {
         gameCount++;
         localStorage.setItem("magic-gamecount", gameCount);
 
-        if (magicMin === null || attempts < magicMin) {
+        if (magicMin === "?" || attempts < magicMin) {
             magicMin = attempts;
             localStorage.setItem("magic-min", magicMin);
         }
 
-        if (magicMax === null || attempts > magicMax) {
+        if (magicMax === "?" || attempts > magicMax) {
             magicMax = attempts;
             localStorage.setItem("magic-max", magicMax);
         }
