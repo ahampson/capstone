@@ -1,0 +1,38 @@
+.form-input{
+    display: flex;
+    justify-content: space-evenly;
+}
+
+input {
+    width: 60vw;
+    font-size: xx-large;
+}
+
+.ability-select{
+    display: block;
+    align-items: center;
+    width: 100%;
+}
+
+img.ability{
+     width: 60%;
+     height: 60%;
+     border-radius: 100px;
+     margin-bottom: 1vh;
+}
+
+form div{
+    margin-bottom: 2vh;
+}
+
+form div:hover{
+    background-color: #C3979F;
+}
+
+label{
+    display: block;
+}
+
+.active{
+    border: 2px solid gold;
+}

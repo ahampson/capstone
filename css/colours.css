@@ -1,0 +1,43 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    text-shadow: 1px 1px 2px black;
+    background-color: #1a1a1a;
+    color: #e0e0e0;
+    background-image: url('/img/Verdant King.png');
+    background-size: cover;
+}
+
+header {
+    background-color: #E1FAF9;
+    color: #00aa00;
+}
+
+footer {
+    border-top: #008800 2px inset;
+    background-color: #023C40;
+    color: #E1FAF9;
+}
+
+footer a{
+    text-decoration: none;
+    color: #E1FAF9;
+}
+
+footer a:visited{
+    text-decoration: none;
+    color: #E1FAF9;
+}
+
+section {
+    background-color: #023C40;
+    color: #E1FAF9;
+    border: #008800 1px solid;
+}
+
+.btn{
+    background-color: #78FFD6;
+    color: #023C40;
+    border-radius: 25px;
+    border: 1px solid #008800;
+    font-weight: bold;
+}

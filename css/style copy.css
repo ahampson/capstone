@@ -1,0 +1,516 @@
+
+/* ----- Layout ----- */
+.container {
+    margin: 0 auto;
+}
+
+nav {
+    display: grid;
+    background-color: #a1674a;
+    color: #00cc00;
+    border-radius: 10px;
+    padding: 1% 2% 1% 2%;
+    box-shadow: 0px 0px 10px 0px #008800;
+}
+
+nav a {
+    text-decoration: none;
+    color: #00cc00;
+    padding: 1vh;
+    border-radius: 10px;
+    margin-bottom: 1vh;
+}
+
+nav a.active , nav a:hover {
+    text-transform: uppercase;
+    color: #52FFB8;
+    border-radius: 10px;
+}
+
+nav a:hover{
+    border: 1px solid #539987;
+    border-radius: 10px;
+}
+
+/* ----- Main Content ----- */
+main {
+    margin-bottom: 2rem;
+}
+
+p {
+    margin-top: 1vh;
+    margin-bottom: 2vh;
+    padding: 0.5rem;
+    display: inline-block;
+}
+
+input.text {
+    margin: 0 10vw 0 5vw;
+    text-transform: capitalize;
+}
+
+input.active {
+    border: 1px solid gold;
+}
+
+section {
+    margin-bottom: 1.5rem;
+    width: 100%;
+    background-color:rgba(102,102,102,0.4);
+    border: #008800 1px solid;
+    border-radius: 10px;
+    padding:1% 2% 2% 2%;
+    box-shadow: 0px 0px 10px 0px #008800;
+}
+
+section p{
+    opacity: 1;
+}
+
+section h2 {
+    color: #00cc00;
+    margin-bottom: 2.5rem;
+}
+
+section h3 {
+    color: #00cc00;
+    margin-bottom: 2.0rem;
+}
+
+section h4 {
+    color: #00cc00;
+    margin-bottom: 1.5rem;
+}
+
+label {
+    backdrop-filter: blur(10px);
+    padding: 3px;
+    display: block;
+}
+
+table, tbody {
+    width:100%;
+}
+
+th, td {
+    text-align: center;
+    padding: 0.5rem;
+}
+
+/* ----- Ability Set and Colour  ----- */
+
+.fire, .water, .lightning, .nature{
+    background-size: 100% 100%;
+    min-height: 10vw;
+    align-content: center;
+}
+
+.fire {
+    background-image:url('/img/Fire.png');
+}
+
+.water {
+    background-image:url('/img/Water.png');
+}
+
+.lightning{
+    background-image:url('/img/Lightning.png');
+}
+
+.nature{
+    background-image:url('/img/Nature.png');
+}
+
+.profile-ability {
+    height: 50vw; 
+    width: 50vw;
+    align-self: center;
+    position: relative;
+    float: inline-end;
+}
+
+/* ----- Magic numbers formatting ----- */
+
+.magicnumber-input {
+    font-size: 7rem;
+    background-color: #333333;
+    color: #e0e0e0;
+    border: 1px solid #555555;
+    border-radius: 100px;
+    padding: 0.5rem;
+    width: 100%;
+    text-align: center;
+    text-decoration: none;
+    margin-bottom: 2vh;
+}
+
+.vaultnumber-input {
+    font-size: 2rem;
+    background-color: #333333;
+    color: #e0e0e0;
+    border: 1px solid #555555;
+    border-radius: 100px;
+    padding: 0.5rem;
+    width: 40vw;
+    text-align: center;
+    text-decoration: none;
+}
+
+/* For Chrome/Edge and Safari */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    appearance: none;
+}
+
+/* For Firefox */
+input[type="number"] {
+    appearance: textfield;
+}
+
+input[type="radio"] {
+    display: none;
+}
+
+input[type="text"] {
+    width: 100%;
+    max-width: 60vw;
+}
+
+/* ----- -- ----- */
+
+div.active {
+    border: 5px solid gold;
+}
+
+.grid{
+    display: grid;
+}
+
+.col-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    text-align: right;
+    gap: 0.25rem;
+    text-shadow: goldenrod 1px 1px 1px;
+    font-size: 1.2rem;
+    padding: 2vh 2vw 2vh 2vw;
+}
+
+.flex {
+    display: flex;
+    width: 100%;
+    flex-wrap: wrap;
+    flex-direction: column;
+    justify-content: space-around;
+}
+
+.text-centre{
+    text-align: center;
+    justify-self: center;
+}
+
+.text-justify{
+    text-align: justify;
+}
+
+.full-width{
+    display: inline-block;
+    width: 100%;
+}
+
+/* ----- Images ----- */
+.img-job{
+    width: 40vw;
+    height: 40vw;
+    border-radius: 5%;
+    background-color: #666666;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+/* ----- Forms ----- */
+.form-input {
+    display: grid;
+    grid-template-columns: 10vw 80vw;
+    margin: 1vw 5vh 1vw 5vh;
+    overflow: hidden;
+}
+
+.form-label {
+    text-align: center;
+    padding-right: 1vw;
+    margin-right: 1vw;
+}
+
+/* ----- Buttons ----- */
+.btn {
+    display: inline-block;
+    padding: 0.5rem 1.2rem;
+    background-color: #00aa00;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+    width: 100%;
+    padding-top: 1vh;
+    padding-bottom: 1vh;
+    margin-top: 1vh;
+}
+
+.btn:hover {
+    background-color: #008800;
+}
+
+.btn:disabled {
+    background-color: gray;
+    border: 2px solid red;
+}
+
+/* ----- Output / Status ----- */
+#output {
+    background-color: #0d0d0d;
+    border: 1px solid #333333;
+    border-radius: 4px;
+    padding: 1rem;
+    font-family: monospace;
+    white-space: pre-wrap;
+    min-height: 4rem;
+}
+
+.output-panel {
+    display: grid; 
+    grid-template-columns: 20vw 40vw 20vw;
+    justify-content: space-evenly;
+    gap: 1rem;
+}
+
+.btn-panel {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: space-evenly;
+    align-items: center;
+    width: 100%;
+    text-align: center;
+    padding-bottom: 5vh;
+    border-radius: 10px;
+}
+
+.up, .down, .hint {
+    height: auto;
+    width: auto;
+    min-height: 8vh;
+}
+
+.down {
+    position: relative;
+    float: left;
+}
+
+.up{
+    position: relative;
+    float: right;
+}
+
+.ability {
+    justify-self: center;
+    min-height: 8vh;
+    background-size: 100% 100%;
+    height: 20vw;
+    width: 20vw;
+    min-width: 50px;
+}
+
+.submit {
+    grid-column: span 3;
+    padding-top: 2vh;
+    padding-bottom: 2vh;
+    height: auto;
+    min-height: 8vh;
+    margin-bottom: 2vh;
+}
+
+/* The Modal (background) */
+.modal {
+  display: none; /* Hidden by default */
+  position: fixed; /* Stay in place */
+  z-index: 1; /* Sit on top */
+  padding-top: 100px; /* Location of the box */
+  left: 0;
+  top: 0;
+  width: 100%; /* Full width */
+  height: 100%; /* Full height */
+  overflow: auto; /* Enable scroll if needed */
+  background-color: rgb(0,0,0); /* Fallback color */
+  background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+  transition: all 0.25s ease;
+  backdrop-filter: blur(2px);
+}
+
+/* Modal Content */
+.modal-content {
+  background-color: #fefefe;
+  color: #000;
+  margin: auto;
+  padding: 20px;
+  border: 1px solid #888;
+  width: 80%;
+  text-shadow: goldenrod 1px 1px 1px;
+  font-size: 1.2rem;
+  top: 25vh;
+  position: relative;
+}
+
+/* The Close Button */
+.close {
+  color: #aaaaaa;
+  float: right;
+  font-size: 2.8rem;
+  font-weight: bold;
+}
+
+.close:hover, .close:focus {
+  color: #000;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.numbers {
+    font-size:  1.8rem;
+}
+
+.span-2 {
+    grid-column: span 2;
+}
+
+.ability-select{
+    display: grid;
+    grid-template-columns: 100%;
+    gap: 2rem;
+    justify-content: space-evenly;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+}
+
+.full-width {
+    width: 100%;
+    display: inline-block;
+}
+
+.vault-info {
+    display: block;
+}
+
+/* ----- Footer ----- */
+footer {
+    border-top: 2px solid #333333;
+    padding-top: 1rem;
+    color:#aaaaaa;
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+footer a , footer a:visited {
+    text-decoration: none;
+    color:#aaaaaa;
+    border-radius: 12px;
+    border: 1px solid #008800;
+    padding: 1rem;
+}
+
+footer a:hover {
+    text-decoration: none;
+    color:#000;
+    text-shadow: none;
+    background-color: #aaaaaa;
+    border-radius: 12px;
+    border: 1px solid #008800;
+    padding: 1rem;
+}
+
+@media all and (min-width: 700px){
+    .flex {
+        flex-direction: row;
+    }
+
+    nav {
+        display: flex;
+        justify-content: space-evenly;
+    }
+
+    nav a {
+        border-left : 2px solid #00aa00;
+        border-right : 2px solid #00aa00;
+        padding : 1vh 2vw 1vh 2vw;
+    }
+
+    .profile-ability {
+        max-height: 25vh;
+        max-width: 25vh;
+        right: 10vw;
+        top: 2vh;
+    }
+
+    .ability-select{
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        justify-content: space-evenly;
+        align-items: center;
+        text-align: center;
+        width: 100%;
+    }
+
+    .hero-profile{
+        grid-column: span 2;
+    }
+
+    .vault-info {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        justify-content: space-evenly;
+        align-items: center;
+        text-align: center;
+    }
+}
+
+@media all and (min-width: 1280px) {
+    nav a {
+        background-color: #a1675a;
+        justify-content: space-between;
+    }
+    nav {
+        justify-content: space-between;
+        padding:0 1vh 0 1vh;
+    }
+
+    main {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+    }
+
+    .ability{
+        max-height: 300px;
+        max-width: 300px;
+    }
+
+    .profile-ability {
+        right: 30vw;
+    }
+    
+    .vaultnumber-input{
+        width: 50%;
+    }
+
+    .vault-info {
+        display: block;
+    }
+}
